@@ -14,14 +14,14 @@ const WIKI = {
   // stunBy: all = weapons and deployables, deployables, none
   // color: name color on the page. img: file from the img folder (optional)
   hours: [
-    { name: "Rage Hour", rarity: "Common", color: "#e8413f", hp: 4000, damage: 35, attack: 0.9, speed: 38, time: 120, points: 125, xp: 100, stunBy: "deployables", trackers: true,
+    { name: "Rage Hour", img: "rage", rarity: "Common", color: "#e8413f", hp: 4000, damage: 35, attack: 0.9, speed: 38, time: 120, points: 125, xp: 100, stunBy: "deployables", trackers: true,
       about: "The Rake loses his temper. Every 30 seconds every player starts bleeding for 10 seconds, so bring something that heals.",
-      evo: { name: "Ultra Fury", color: "#ff5a3c", below: 20, hp: 8000, damage: 60, attack: 0.9, speed: 40, time: 180, points: 215, xp: 300, stunBy: "none", trackers: false } },
+      evo: { name: "Ultra Fury", img: "ultra-fury", color: "#ff5a3c", below: 20, hp: 8000, damage: 60, attack: 0.9, speed: 40, time: 180, points: 215, xp: 300, stunBy: "none", trackers: false } },
 
-    { name: "Storm Hour", rarity: "Common", color: "#9db8c7", hp: 3000, damage: 25, attack: 1, speed: 40, time: 210, points: 125, xp: 200, stunBy: "deployables", trackers: false,
+    { name: "Storm Hour", img: "storm", rarity: "Common", color: "#9db8c7", hp: 3000, damage: 25, attack: 1, speed: 40, time: 210, points: 125, xp: 200, stunBy: "deployables", trackers: false,
       about: "Lightning strikes random places on the map for the whole hour." },
 
-    { name: "Ghost Hour", rarity: "Common", color: "#b9c0c4", hp: 1500, damage: 15, attack: 0.8, speed: 38, time: 128, points: 125, xp: 200, stunBy: "deployables", trackers: false, reward: "Ghost Scythe",
+    { name: "Ghost Hour", img: "ghost", rarity: "Common", color: "#b9c0c4", hp: 1500, damage: 15, attack: 0.8, speed: 38, time: 128, points: 125, xp: 200, stunBy: "deployables", trackers: false, reward: "Ghost Scythe",
       about: "The Rake is almost invisible and his name tag is hidden. Listen for him and watch the grass.",
       evo: { name: "The Undead's Revenge", color: "#78f0be", below: 10, hp: 5000, damage: 25, attack: 0.6, speed: 38, time: 200, points: 300, xp: 500, stunBy: "none", trackers: false, reward: "Spawner Staff", img: "undead",
         about: "Skeletons crawl out of the ground around players and hunt them together with the Rake." } },
@@ -29,53 +29,53 @@ const WIKI = {
     { name: "Clone Hour", rarity: "Common", color: "#ffffff", hp: 3000, damage: 25, attack: 1, speed: 40, time: 180, points: 225, xp: 350, stunBy: "deployables", trackers: true, img: "clone",
       about: "The Rake makes a white copy of himself. Both have their own health and prefer to chase different players." },
 
-    { name: "Baseball Hour", rarity: "Uncommon", color: "#f2f2f2", hp: 3000, damage: 25, attack: 1, speed: 40, time: 200, points: 115, xp: 150, stunBy: "all", trackers: true,
+    { name: "Baseball Hour", img: "baseball", rarity: "Uncommon", color: "#f2f2f2", hp: 3000, damage: 25, attack: 1, speed: 40, time: 200, points: 115, xp: 150, stunBy: "all", trackers: true,
       about: "The Rake carries a baseball bat. Every hit sends you flying across the map." },
 
-    { name: "Sadness Hour", rarity: "Uncommon", color: "#a5adb3", hp: 1500, damage: 15, attack: 1.3, speed: 25, time: 95, points: 50, xp: 150, stunBy: "all", trackers: true,
-      about: "The easiest hour. The Rake is slow, weak and can be stunned by anything." },
+    { name: "Sadness Hour", img: "sadness", rarity: "Uncommon", color: "#a5adb3", hp: 1500, damage: 15, attack: 1.3, speed: 25, time: 95, points: 50, xp: 150, stunBy: "all", trackers: true,
+      about: "The easiest hour. The world turns black and white, and the Rake is slow, weak and can be stunned by anything." },
 
     { name: "Heavenly Hour", rarity: "Uncommon", color: "#ffe28c", hp: 2500, damage: 18, attack: 1, speed: 40, time: 265, points: 125, xp: 160, stunBy: "deployables", trackers: true, reward: "Heavenly Stun Stick", img: "heavenly",
       about: "The Rake grows wings. He hits softly, but the hour is long and can turn into Seraphim's Wrath early.",
-      evo: { name: "Seraphim's Wrath", color: "#ffde8a", below: 85, hp: 8000, damage: 80, attack: 0.9, speed: 43, time: 155, points: 250, xp: 500, stunBy: "none", trackers: true, reward: "Edict",
+      evo: { name: "Seraphim's Wrath", img: "seraphim", color: "#ffde8a", below: 85, hp: 8000, damage: 80, attack: 0.9, speed: 43, time: 155, points: 250, xp: 500, stunBy: "none", trackers: true, reward: "Edict",
         about: "Two angel healers appear next to the Rake and keep restoring his health. Deal with them first." } },
 
     { name: "Hell Hour", rarity: "Uncommon", color: "#ff4a3a", hp: 6666, damage: 66, attack: 1, speed: 38, time: 260, points: 500, xp: 600, stunBy: "deployables", trackers: false, img: "hell",
       about: "A tough, hard-hitting hour with one of the best payouts you will see regularly.",
-      evo: { name: "Eternal Damnation", color: "#ff7f1e", below: 50, hp: "inf", damage: 80, attack: 0.9, speed: 43, time: 180, points: 250, xp: 500, stunBy: "none", trackers: false,
+      evo: { name: "Eternal Damnation", img: "eternal", color: "#ff7f1e", below: 50, hp: "inf", damage: 80, attack: 0.9, speed: 43, time: 180, points: 250, xp: 500, stunBy: "none", trackers: false,
         about: "The Rake cannot be killed. Stay alive until the timer runs out." } },
 
-    { name: "Fishing Hour", rarity: "Rare", color: "#a9cfe6", hp: 3000, damage: 25, attack: 1, speed: 25, time: 324, points: 200, xp: 250, stunBy: "deployables", trackers: true, reward: "Killer Fish",
+    { name: "Fishing Hour", img: "fishing", rarity: "Rare", color: "#a9cfe6", hp: 3000, damage: 25, attack: 1, speed: 25, time: 324, points: 200, xp: 250, stunBy: "deployables", trackers: true, reward: "Killer Fish",
       about: "The Rake is slow, but he throws a fishing rod and pulls you to him from far away. He can also catch skeletons and healers.",
       evo: { name: "The Great Flood", color: "#6ebeff", below: 20, hp: 8000, damage: 50, attack: 1, speed: 32, time: 120, points: 400, xp: 450, stunBy: "none", trackers: true, img: "flood",
         about: "Water rises for 30 seconds and covers most of the map. Get to high ground." } },
 
-    { name: "Darkness Hour", rarity: "Rare", color: "#8f979c", hp: 2000, damage: 25, attack: 1.2, speed: 45, time: 120, points: 125, xp: 210, stunBy: "deployables", trackers: false,
+    { name: "Darkness Hour", img: "darkness", rarity: "Rare", color: "#8f979c", hp: 2000, damage: 25, attack: 1.2, speed: 45, time: 120, points: 125, xp: 210, stunBy: "deployables", trackers: false,
       about: "The map goes dark and the Rake's name tag disappears. Night Vision Goggles or a Glow Potion help a lot." },
 
-    { name: "Blizzard Hour", rarity: "Rare", color: "#d5e9f5", hp: 3000, damage: 25, attack: 0.9, speed: 38, time: 180, points: 150, xp: 285, stunBy: "deployables", trackers: false, reward: "Candy Cane",
+    { name: "Blizzard Hour", img: "blizzard", rarity: "Rare", color: "#d5e9f5", hp: 3000, damage: 25, attack: 0.9, speed: 38, time: 180, points: 150, xp: 285, stunBy: "deployables", trackers: false, reward: "Candy Cane",
       about: "A snowstorm covers the map and the Rake turns into a yeti." },
 
-    { name: "Calamity Hour", rarity: "Rare", color: "#c08bea", hp: 7500, damage: 45, attack: 1, speed: 40, time: 255, points: 175, xp: 300, stunBy: "deployables", trackers: true,
+    { name: "Calamity Hour", img: "calamity", rarity: "Rare", color: "#c08bea", hp: 7500, damage: 45, attack: 1, speed: 40, time: 255, points: 175, xp: 300, stunBy: "deployables", trackers: true,
       about: "No tricks, just a very healthy Rake for more than four minutes." },
 
-    { name: "Death Hour", rarity: "Rare", color: "#8f8f8f", hp: 5000, damage: 75, attack: 1.2, speed: 45, time: 145, points: 140, xp: 200, stunBy: "deployables", trackers: true,
+    { name: "Death Hour", img: "death", rarity: "Rare", color: "#8f8f8f", hp: 5000, damage: 75, attack: 1.2, speed: 45, time: 145, points: 140, xp: 200, stunBy: "deployables", trackers: true,
       about: "The Rake is very fast and two hits are enough to kill a player without armor." },
 
-    { name: "Corrupted Hour", rarity: "Very rare", color: "#8f8dff", hp: 6000, damage: 85, attack: 1, speed: 45, time: 222, points: 500, xp: 400, stunBy: "none", trackers: false,
+    { name: "Corrupted Hour", img: "corrupted", rarity: "Very rare", color: "#8f8dff", hp: 6000, damage: 85, attack: 1, speed: 45, time: 222, points: 500, xp: 400, stunBy: "none", trackers: false,
       about: "Fast, strong and impossible to stun. Trackers do not work either." },
 
-    { name: "Final Hour", rarity: "Extremely rare", color: "#a9afc9", hp: 7500, damage: 85, attack: 1, speed: 45, time: 155, points: 1200, xp: 900, stunBy: "none", trackers: true, reward: "Dragon Slayer",
-      about: "One of the hardest hours in the game. Survive it to get the Dragon Slayer." },
+    { name: "Final Hour", img: "final", rarity: "Extremely rare", color: "#a9afc9", hp: 7500, damage: 85, attack: 1, speed: 45, time: 155, points: 1200, xp: 900, stunBy: "none", trackers: true, reward: "Dragon Slayer",
+      about: "The Rake grows black wings. This is one of the hardest hours in the game. Survive it to get the Dragon Slayer." },
 
     { name: "Chaos Hour", rarity: "Extremely rare", color: "#ff9a2e", hp: "mix", damage: "mix", attack: "mix", speed: "mix", time: "mix", points: 1250, xp: 1000, stunBy: "mix", trackers: "mix", img: "chaos",
       about: "Three random hours at once. The Rake gets the highest health, damage and speed of the three, and their abilities and looks are mixed together. The names of the picked hours are shown on screen." },
 
-    { name: "Hacker Hour", rarity: "Extremely rare", color: "#4fe07a", hp: "inf", damage: 150, attack: 0.7, speed: 50, time: 130, points: 1500, xp: 1000, stunBy: "none", trackers: false, reward: "Glitched Crucible",
+    { name: "Hacker Hour", img: "hacker", rarity: "Extremely rare", color: "#4fe07a", hp: "inf", damage: 150, attack: 0.7, speed: 50, time: 130, points: 1500, xp: 1000, stunBy: "none", trackers: false, reward: "Glitched Crucible",
       about: "The Rake cannot be killed or stunned and most players die in one hit. Run, hide and wait for the timer." },
 
-    { name: "Spooky Hour", rarity: "Event", color: "#f0ad3d", hp: 2500, damage: 25, attack: 0.8, speed: 38, time: 116, points: 250, xp: 350, stunBy: "none", trackers: false,
-      about: "Halloween only. It gives the Pumpkin Launcher during the event." }
+    { name: "Spooky Hour", img: "spooky", rarity: "Event", color: "#f0ad3d", hp: 2500, damage: 25, attack: 0.8, speed: 38, time: 116, points: 250, xp: 350, stunBy: "none", trackers: false,
+      about: "Halloween only. The Rake wears a ghost costume. It gives the Pumpkin Launcher during the event." }
   ],
 
   // ------------------------------------------------------------ MUTATIONS
@@ -124,7 +124,7 @@ const WIKI = {
     { name: "Heavenly Stun Stick", icon: "heavenlystunstick", get: "Survive Heavenly Hour", damage: 20, head: 1, cooldown: 0.7, stun: 1, special: "50% Regeneration for 4s" },
     { name: "Killer Fish", icon: "killerfish", get: "Survive Fishing Hour", damage: 20, head: 1.2, cooldown: 0.7, stun: 1, special: "Strong knockback" },
     { name: "Candy Cane", icon: "candycane", get: "Survive Blizzard Hour", damage: 30, head: 2, cooldown: 0.8, stun: 1.5, special: "30% Frost for 3s" },
-    { name: "Edict", icon: "edict", get: "Survive Seraphim's Wrath", damage: 45, head: 1.5, cooldown: 1, stun: 2 },
+    { name: "Edict", icon: "edict", get: "Survive Seraphim's Wrath", damage: 45, head: 1.5, cooldown: 1, stun: 2, special: "Summons an angel healer when you first take it out. It follows you and heals 2 health per second" },
     { name: "Dragon Slayer", icon: "dragonslayer", get: "Survive Final Hour", damage: 45, head: 1.5, cooldown: 1, stun: 2, special: "Hits fill a bar. With a full bar the next hit deals 250 extra damage" },
     { name: "Glitched Crucible", icon: "glitchedcrucible", get: "Survive Hacker Hour", damage: 42, head: 2, cooldown: 1, stun: 1.5, special: "15% Frost, 15% Burning, 25% Defense, 25% Regeneration" },
     { name: "Murasama", icon: "murasama", get: "Past Battle Pass", damage: 20, head: 2, cooldown: 0.6, stun: 1, special: "+0.6 damage for every 1% of health you are missing" },

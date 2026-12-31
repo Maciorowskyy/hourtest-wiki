@@ -66,7 +66,7 @@ const render = {
     const list = [...WIKI.hours].sort((a, b) => RARITY.indexOf(a.rarity) - RARITY.indexOf(b.rarity));
     const inf = v => v === "inf" ? 1e9 : v === "mix" ? 1e8 : v;
     el.innerHTML = table([
-      { t: "Hour", v: r => `<a class="name" style="--c:${r.color}" href="#${slug(r.name)}-info">${r.name}</a>`, k: r => r.name },
+      { t: "Hour", v: r => `<a class="name" style="--c:${r.color}" href="#${slug(r.name)}-info">${r.img ? `<img src="img/${r.img}.webp" alt="" width="96" height="54" loading="lazy">` : ""}${r.name}</a>`, k: r => r.name },
       { t: "Rarity", v: r => rarity(r.rarity), k: r => RARITY.indexOf(r.rarity) },
       { t: "Health", n: 1, v: r => hpText(r.hp), k: r => inf(r.hp) },
       { t: "Damage", n: 1, v: r => r.damage === "mix" ? MIX : r.damage, k: r => inf(r.damage) },

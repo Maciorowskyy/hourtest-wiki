@@ -79,6 +79,8 @@ tbody tr:hover { background: #171c21; }
 .item { display: flex; align-items: center; gap: 12px; color: var(--white); font-weight: 700; min-width: 190px; }
 .item img { width: 52px; height: 52px; flex: none; border-radius: 4px; }
 td .name { font-weight: 700; text-decoration: none; color: var(--c, #fff); }
+td .name:has(img) { display: flex; align-items: center; gap: 14px; min-width: 210px; }
+td .name img { width: 96px; height: 54px; object-fit: cover; border-radius: 4px; flex: none; }
 td .name:hover { text-decoration: underline; }
 tr:target { background: #2c2612; }
 
