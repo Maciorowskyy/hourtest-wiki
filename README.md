@@ -22,10 +22,6 @@ The stats come straight from the game's files.
 
 Open an issue in the [Issues](https://github.com/Maciorowskyy/hourtest-wiki/issues) tab and describe what is wrong.
 
-## Editing
-
-Only the owner can edit the wiki. Almost all of the content is in `data.js`. The guide and page intros are in the `.html` files, and the look is in `style.css`.
-
 ## Credits
 
 Game and wiki by LubiePlacki_XD321.
