@@ -141,3 +141,20 @@ footer p { max-width: 1180px; margin: 0 auto; padding: 26px 20px 40px; color: va
   .scroll table { min-width: 680px; }
   .badges { grid-template-columns: 1fr; }
 }
+
+@font-face { font-family: "Source Sans"; src: url(fonts/source-sans-pro-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Source Sans"; src: url(fonts/source-sans-pro-latin-700-normal.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+.og { --bg: #23282b; --panel: #2b3134; --raised: #373f43; --line: #4b555a; --text: #e6e9ea; --soft: #b3bdc1; --red: #ff9a3d; --hand: "Source Sans", Arial, sans-serif; --body: "Source Sans", Arial, sans-serif; font-size: 18px; }
+.og h1, .og h2, .og h3, .og .brand, .og .index b { font-weight: 700; }
+.og h1 { font-size: clamp(2.3rem, 5vw, 3.4rem); }
+.og .top { background: #1b1f21f2; }
+.og .btn { color: #1b1f21; }
+.og .btn:hover { background: #ffb26b; color: #1b1f21; }
+.og .btn.alt { color: #fff; }
+.og .btn.alt:hover { background: #4b555a; }
+.og .scroll, .og .hour > img, .og .btn, .og .search input, .og .results, .og td .name img, .og .sp { border-radius: 0; }
+.og tbody tr:hover { background: #343b3f; }
+.og .intro { display: grid; grid-template-columns: 1fr 1.05fr; gap: 28px 48px; align-items: center; }
+.og .intro img { width: 100%; border: 4px solid #1b1f21; }
+.sp { width: 52px; height: 52px; flex: none; border-radius: 4px; background-size: 520px 468px; }
+@media (max-width: 800px) { .og .intro { grid-template-columns: 1fr; } }

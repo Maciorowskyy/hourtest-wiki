@@ -61,6 +61,16 @@ function statRow(h) {
   return `<dl class="stats">${s.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl>`;
 }
 
+const ogHp = v => v > 1e15 ? "999 quadrillion" : num(v);
+const ogStuns = h => `${h.stuns[0] + 1} to ${h.stuns[1] + 1}`;
+const ogCell = r => {
+  const i = OG_ICONS.indexOf(r.icon);
+  return `<span class="item"><i class="sp"${i < 0 ? "" : ` style="background-image:url(img/og/icons.webp);background-position:${-(i % 10) * 52}px ${-Math.floor(i / 10) * 52}px"`}></i>${esc(r.name)}</span>`;
+};
+const ogPrice = r => typeof r.get === "string" && r.get[0] === "$" ? +r.get.slice(1) : null;
+const ogGet = r => r.get === 0 ? "Free" : typeof r.get === "number" ? `Reach level ${num(r.get)}` : ogPrice(r) !== null ? `Costs ${ogPrice(r)} level${ogPrice(r) === 1 ? "" : "s"}` : r.get;
+const ogGetKey = r => typeof r.get === "number" ? "1" + String(r.get).padStart(7, "0") : ogPrice(r) !== null ? "0" + String(ogPrice(r)).padStart(7, "0") : "2" + r.get;
+
 const render = {
   hours(el) {
     const list = [...WIKI.hours].sort((a, b) => RARITY.indexOf(a.rarity) - RARITY.indexOf(b.rarity));
@@ -158,6 +168,50 @@ const render = {
   updates(el) {
     el.innerHTML = WIKI.updates.map(u => `<article class="update"><h2>${u.name}</h2>${u.date ? `<p class="note">${u.date}</p>` : ""}<ul>${u.list.map(x => `<li>${x}</li>`).join("")}</ul></article>`).join("");
   },
+  ogHours(el) {
+    const list = [...OG.hours].sort((a, b) => Number(a.hp) - Number(b.hp));
+    el.innerHTML = table([
+      { t: "Hour", v: r => `<a class="name" style="--c:${r.color}" href="#${slug(r.name)}-info"><img src="img/og/${r.img}.webp" alt="" width="96" height="54" loading="lazy">${r.name}</a>`, k: r => r.name },
+      { t: "Health", n: 1, v: r => ogHp(r.hp), k: r => Number(r.hp) },
+      { t: "Damage", n: 1, v: r => num(r.damage), k: r => r.damage },
+      { t: "Chase speed", n: 1, v: r => r.speed },
+      { t: "Lasts", n: 1, v: r => clock(r.time), k: r => r.time },
+      { t: "Stuns to start", n: 1, v: r => ogStuns(r), k: r => r.stuns[1] },
+      { t: "Item", v: r => r.item || "", k: r => r.item || "~" }
+    ], list, "All hours in the 2021 version") + list.map(h => `
+      <article class="hour" id="${slug(h.name)}-info" style="--c:${h.color}">
+        <img src="img/og/${h.img}.webp" alt="The old Rake during ${h.name}" loading="lazy" width="960" height="540">
+        <div class="txt"><h3>${h.name}</h3><p style="margin-top:12px">${h.about}</p><dl class="stats">${[
+          ["Health", ogHp(h.hp)], ["Damage", num(h.damage)], ["Chase speed", h.speed], ["Lasts", clock(h.time)], ["Stuns to start", ogStuns(h)],
+          ...(h.item ? [["Item you can get", h.item]] : []), ["UV Lamp", h.uv ? "Works" : "Turned off"], ["Chance", h.never ? "Never picked at random" : "1 in 22"]
+        ].map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl></div>
+      </article>`).join("");
+  },
+  ogMelees(el) {
+    el.innerHTML = table([
+      { t: "Weapon", v: ogCell, k: r => r.name }, { t: "How to get it", v: ogGet, k: ogGetKey },
+      { t: "Damage", n: 1, v: r => Array.isArray(r.damage) ? r.damage.map(num).join(" to ") : num(r.damage), k: r => Array.isArray(r.damage) ? r.damage[1] : r.damage },
+      { t: "Stun", n: 1, v: r => r.stun + "s", k: r => r.stun }, { t: "Special", sort: false, v: r => r.special || "" }
+    ], OG.melees, "Melee weapons in the 2021 version");
+  },
+  ogGuns(el) {
+    el.innerHTML = table([
+      { t: "Gun", v: ogCell, k: r => r.name }, { t: "How to get it", v: ogGet, k: ogGetKey },
+      { t: "Damage", n: 1, v: r => r.name === "Shotgun" ? "2,500 x 8 pellets" : num(r.damage), k: r => r.name === "Shotgun" ? 20000 : r.damage },
+      { t: "Headshot", n: 1, v: r => r.head === 1 ? "No bonus" : num(Math.round(r.damage * r.head)), k: r => r.name === "Shotgun" ? 20000 : r.damage * r.head },
+      { t: "Time between shots", n: 1, v: r => Math.round(r.rate * 100) / 100 + "s", k: r => r.rate }, { t: "Magazine", n: 1, v: r => r.mag }, { t: "Reload", n: 1, v: r => r.reload + "s", k: r => r.reload }
+    ], OG.guns, "Guns in the 2021 version");
+  },
+  ogArmors(el) {
+    el.innerHTML = table([
+      { t: "Armor", v: ogCell, k: r => r.name }, { t: "How to get it", v: ogGet, k: ogGetKey }, { t: "Your health", n: 1, v: r => num(r.health), k: r => r.health }
+    ], OG.armors, "Armor in the 2021 version");
+  },
+  ogGear(el) {
+    el.innerHTML = table([
+      { t: "Item", v: ogCell, k: r => r.name }, { t: "How to get it", v: ogGet, k: ogGetKey }, { t: "What it does", v: r => r.about, sort: false }
+    ], OG.gear, "Other items in the 2021 version");
+  },
   latest(el) {
     const u = WIKI.updates[0];
     el.innerHTML = `<h2>${u.name}</h2><ul>${u.list.slice(0, 5).map(x => `<li>${x}</li>`).join("")}</ul><p><a href="updates.html">All updates</a></p>`;
@@ -165,17 +219,22 @@ const render = {
 };
 
 const page = location.pathname.split("/").pop() || "index.html";
+const old = document.body.classList.contains("og");
+const OG_PAGES = [["og.html", "2021 home"], ["og-hours.html", "2021 hours"], ["og-items.html", "2021 items"], ["index.html", "Back to today's game"]];
 document.body.insertAdjacentHTML("afterbegin", `<header class="top"><div class="in">
-  <a class="brand" href="index.html">The Rake <b>Hour</b> Test Wiki</a>
-  <nav aria-label="Pages">${PAGES.slice(1).map(([u, t]) => `<a href="${u}"${page === u || page + ".html" === u ? ' aria-current="page"' : ""}>${t}</a>`).join("")}</nav>
-  <div class="search" role="search"><input type="search" placeholder="Search the wiki" aria-label="Search the wiki" autocomplete="off"><div class="results" aria-live="polite"></div></div>
+  <a class="brand" href="${old ? "og.html" : "index.html"}">The Rake <b>Hour</b> Test ${old ? "2021" : "Wiki"}</a>
+  <nav aria-label="Pages">${(old ? OG_PAGES : PAGES.slice(1)).map(([u, t]) => `<a href="${u}"${page === u || page + ".html" === u ? ' aria-current="page"' : ""}>${t}</a>`).join("")}</nav>
+  <div class="search" role="search"><input type="search" placeholder="${old ? "Search 2021" : "Search the wiki"}" aria-label="${old ? "Search the 2021 version" : "Search the wiki"}" autocomplete="off"><div class="results" aria-live="polite"></div></div>
 </div></header>`);
 document.body.insertAdjacentHTML("beforeend", `<footer><p>The official wiki of The Rake Hour Test, run by the game's creator, LubiePlacki_XD321. Not affiliated with Roblox Corporation. <a href="${WIKI.playUrl}">Play the game on Roblox</a>.</p></footer>`);
 document.querySelectorAll("[data-play]").forEach(a => a.href = WIKI.playUrl);
 document.querySelectorAll("[data-list]").forEach(el => { render[el.dataset.list](el); enableSort(el); });
 document.querySelectorAll("[data-text]").forEach(el => el.textContent = WIKI[el.dataset.text]);
 
-const INDEX = [
+const INDEX = old ? [
+  ...OG.hours.map(h => [h.name, "Hour", `og-hours.html#${slug(h.name)}-info`]),
+  ...["melees", "guns", "armors", "gear"].flatMap(k => OG[k].map(i => [i.name, "Item", `og-items.html#${slug(i.name)}`]))
+] : [
   ...WIKI.hours.map(h => [h.name, "Hour", `hours.html#${slug(h.name)}-info`]),
   ...WIKI.hours.filter(h => h.evo).map(h => [h.evo.name, "Evolution", `hours.html#${slug(h.evo.name)}-info`]),
   ...WIKI.mutations.map(m => [m.name, "Mutation", `mutations.html#${slug(m.name)}-info`]),

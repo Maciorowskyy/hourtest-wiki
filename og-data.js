@@ -1,0 +1,78 @@
+const OG_ICONS = "Stun,BloodStun,QuackStun,Rake_Claw,RedNeonHammer,BlueNeonHammer,BlueScythe,FryingPan,Machete,GoldScythe,Butterfly_Knife,DeathScythe,Karambit,BaseballBat,Chainsaw,ChillCrucible,BlueCrucible,BluerScythe,OwnerScythe,Stop_Sign,Katana,Crucible,NeonHammer,GoldenCrucible,StoneHammer,HallowenStun,RustyStun,StunTaser,HeavenStun,GlitchCrucible,BlueKill3rNeonHammer,FireAxe,Fish,DevGlitchScythe,AngelScythe,VoidHammer,DuckRakeClaw,RubyStun,FireScythe,MagicStun,LavaStun,DeathStun,GreenNeonHammer,MP5,Colt1911,ShotGun,AUG,G36C,HK416C,AK47,M4A1,M16A1,AWP,P90,Minigun,DesertEagle,Railgun,Vest,GoldVest,InvisibleVest,DiamondVest,PlatinumVest,Chill_Vest,VoidVest,RubyVest,GreenVest,WhiteAngelWings,GoldenAngelWings,VoidAngelWings,EERIE,HallowenEERIE,Secret_EERIE,Spam_EERIE,Beartrap,GoldenBeartrap,LegoBrick,DuckTrap,ArmoredDecoy,UvLamp,Candle,GravityCoil,Bloxy_Cola,FirstAid,CrAzY_HaMbUrGeR,Gift_Bomb,GamemodeRadar,SpamBeartrap,FlareGun,Sign".split(",");
+const OG = {
+  hours: [
+    { name: "Blood Hour", img: "blood", color: "#ff4d4d", hp: 800000, damage: 75, speed: 50, time: 160, stuns: [25, 40], uv: true, about: "The world turns red and the Rake starts sprinting. Two hits kill a player without armor." },
+    { name: "Nightmare Hour", img: "nightmare", color: "#7fd12a", hp: 950000, damage: 6000, speed: 65, time: 180, stuns: [40, 55], uv: false, about: "Green fog, two screams at the start and a Rake faster than in most hours." },
+    { name: "Calamity Hour", img: "calamity", color: "#a56bff", hp: 1000000, damage: 75, speed: 60, time: 420, stuns: [40, 65], uv: true, about: "His claws and ribs glow purple. It shares the longest timer with Final Hour: 7 minutes." },
+    { name: "Crazy Hour", img: "crazy", color: "#e6d23c", hp: 650000, damage: 75, speed: 50, time: 160, stuns: [35, 50], uv: true, about: "A yellow world and one of the weakest Rakes." },
+    { name: "Monkey Hour", img: "monkey", color: "#d9663a", hp: 600000, damage: 75, speed: 55, time: 160, stuns: [20, 40], uv: true, about: "Starts with a loud scream and monkey sounds." },
+    { name: "Sad Hour", img: "sad", color: "#4cc3d6", hp: 750000, damage: 75, speed: 12, time: 160, stuns: [15, 20], uv: false, about: "The Rake is slower than a walking player and his name changes to \"Sad Rake :(\"." },
+    { name: "Death Hour", img: "death", color: "#b9bfc4", hp: 950000, damage: 75, speed: 55, time: 160, stuns: [25, 40], uv: false, about: "You can see only 15 studs ahead. A Candle or a Light Eerie helps a lot." },
+    { name: "Heavenly Hour", img: "heavenly", color: "#f3f0dc", hp: 1000000, damage: 75, speed: 50, time: 300, stuns: [30, 50], uv: true, item: "Angel Scythe", about: "The Rake gets white wings and a parkour appears in the sky. Finish it to get the Angel Scythe. You need a Gravity Coil." },
+    { name: "End Hour", img: "end", color: "#c9ced2", hp: 99999999, damage: 6000, speed: 55, time: 220, stuns: [50, 64], uv: false, about: "Also called The End. Everything goes grey and the Rake's claws turn black." },
+    { name: "Bobux Hour", img: "bobux", color: "#6fe02a", hp: 800000, damage: 6000, speed: 50, time: 160, stuns: [35, 50], uv: true, about: "Looks harmless, but one hit kills almost everyone. It also starts faster than other hours, after 12 seconds." },
+    { name: "Insanity Hour", img: "insanity", color: "#ff3b3b", hp: 10000000, damage: 6000, speed: 60, time: 300, stuns: [25, 40], uv: false, about: "A much stronger Blood Hour that lasts 5 minutes." },
+    { name: "Hacker Hour", img: "hacker", color: "#4fd63a", hp: 999947637297231973n, damage: 6000, speed: 80, time: 160, stuns: [30, 50], uv: false, about: "The fastest Rake of all, wearing a hat made of code." },
+    { name: "Duck Hour", img: "duck", color: "#ffe92e", hp: 700000, damage: 75, speed: 45, time: 240, stuns: [25, 45], uv: false, item: "Duck Rake Claw", about: "Water floods the map, ducks swim in it and one sits on the Rake's head. Ask the pirate duck for the Duck Rake Claw." },
+    { name: "StressFull Hour", img: "stressfull", color: "#ff5340", hp: 800000, damage: 6000, speed: 60, time: 250, stuns: [40, 50], uv: false, about: "Dark red, fast, and one hit is enough to kill." },
+    { name: "Hell Mode", img: "hell", color: "#ff2f1f", hp: 666666666, damage: 6000, speed: 50, time: 255, stuns: [15, 30], uv: false, about: "Red wings and 666,666,666 health. It needs few stuns and starts after only 12 seconds." },
+    { name: "Calmful Hour", img: "calmful", color: "#e4e4e4", hp: 600000, damage: 10, speed: 45, time: 180, stuns: [15, 20], uv: true, about: "The safest hour. The Rake hits for only 10, less than when he is normal." },
+    { name: "Void Hour", img: "void", color: "#a9a9b8", hp: 500000000, damage: 6000, speed: 40, time: 300, stuns: [35, 45], uv: false, item: "Void Hammer", about: "The Rake gets black wings and carries a giant hammer on his back. You can steal it from him during the hour." },
+    { name: "Future Hour", img: "future", color: "#7fdfe6", hp: 750000, damage: 6000, speed: 45, time: 350, stuns: [20, 40], uv: true, item: "Future Stun", about: "Flying cars above the map and one on the Rake's head. The Future Stun is on one of the cars. You need a Gravity Coil." },
+    { name: "Final Hour", img: "final", color: "#d6d6d6", hp: 9999999999999, damage: 6000, speed: 65, time: 420, stuns: [45, 68], uv: false, about: "Almost total darkness, a very fast Rake and 7 minutes to survive. No other hour can need as many stuns." },
+    { name: "Hallowen Hour", img: "hallowen", color: "#ff7a1f", hp: 90000000, damage: 6000, speed: 50, time: 215, stuns: [20, 35], uv: false, about: "The Rake wears a pumpkin on his head." },
+    { name: "Chaos Hour", img: "chaos", color: "#e8372c", hp: 9000000, damage: 6000, speed: 60, time: 272, stuns: [25, 40], uv: true, about: "The old Chaos Hour was a normal hour with its own stats, not a mix of three hours like today." },
+    { name: "Dev Hour", img: "dev", color: "#ffd23c", hp: 9000000, damage: 6000, speed: 60, time: 300, stuns: [25, 40], uv: false, about: "The Rake's eyes turn yellow and orange." },
+    { name: "Dreadful Hour", img: "dreadful", color: "#9aa3a8", hp: 500000000, damage: 6000, speed: 65, time: 250, stuns: [20, 35], uv: false, never: true, about: "The one hour that could not be picked at random. It came with its own badge." }
+  ],
+  melees: [
+    ["Stun", "Stun Stick", 0, 100, 6], ["StunTaser", "Stun Taser", "Free on the map", 100, 3], ["BloodStun", "Blood Stun", 20, 200, 6], ["QuackStun", "Quack Stun", 75, 750, 3],
+    ["Rake_Claw", "Rake's Claw", 500, 850, 3], ["RedNeonHammer", "Red Neon Hammer", 1000, 1000, 9], ["BlueNeonHammer", "Blue Neon Hammer", 1500, 1100, 9],
+    ["BlueScythe", "Blue Scythe", 2000, 1200, 3], ["FryingPan", "Frying Pan", 2500, 1350, 3], ["GoldScythe", "Gold Scythe", 5000, 1500, 3], ["Machete", "Machete", 5000, 1500, 3],
+    ["Butterfly_Knife", "Butterfly Knife", 6000, 2600, 3], ["DeathScythe", "Death Scythe", 10000, 2000, 3], ["BaseballBat", "Baseball Bat", 15000, 2800, 3], ["Karambit", "Karambit", 15000, 3850, 3],
+    ["Chainsaw", "Chainsaw", 18000, 4000, 3], ["ChillCrucible", "Chill Crucible", 25000, 3500, 3], ["BlueCrucible", "Blue Crucible", 25000, 4100, 3], ["BluerScythe", "Bluer's Scythe", 50000, 5000, 3],
+    ["OwnerScythe", "Owner's Scythe", 100000, 15000, 3], ["Stop_Sign", "Stop Sign", 110000, 20000, 3], ["Katana", "Katana", 115000, 20300, 3], ["Crucible", "Crucible", 120000, 22500, 3],
+    ["NeonHammer", "Neon Hammer", 135000, 25000, 3], ["GoldenCrucible", "Golden Crucible", 155000, 30000, 3],
+    ["HallowenStun", "Hallowen Stun", "$10", 1500, 6], ["StoneHammer", "Stone Hammer", "$20", 1250, 9],
+    ["AngelScythe", "Angel Scythe", "Heavenly Hour", 5000, 3], ["DuckRakeClaw", "Duck Rake Claw", "Duck Hour", 1650, 3], ["FutureStun", "Future Stun", "Future Hour", 5000, 6, "Press Q for a speed boost"], ["VoidHammer", "Void Hammer", "Void Hour", 8500, 9],
+    ["FireAxe", "Fire Axe", "Free on the map", 800, 3], ["RustyStun", "Rusty Stun", "Secret", 425, 3], ["HeavenStun", "Heaven Stun", "Secret", 650, 3], ["RainbowStun", "Rainbow Stun", "Secret", [100, 1500], 6, "Random damage"],
+    ["GlitchCrucible", "Glitch Crucible", "Secret", [1, 6500], 6, "Random damage"], ["BlueKill3rNeonHammer", "Bluekill3r Neon Hammer", "Secret", 1000, 9, "The hardest secret in the game"],
+    ["Fish", "Fish", "Secret", 1000, 6], ["SpiderStun", "Spider Stun", "Secret", 1500, 6], ["DevGlitchScythe", "Dev Glitch Crucible", "Secret", 1100, 3],
+    ["RubyStun", "Ruby Stun", "Gamepass", 950, 4], ["FireScythe", "Fire Scythe", "Gamepass", 486, 8], ["MagicStun", "Magic Stun", "Gamepass", 750, 6], ["LavaStun", "Lava Stun", "Gamepass", 800, 6],
+    ["DeathStun", "Death Stun", "Gamepass", 1000, 6], ["GreenNeonHammer", "Green Neon Hammer", "Gamepass (VIP)", 1500, 9]
+  ].map(([icon, name, get, damage, stun, special]) => ({ icon, name, get, damage, stun, special })),
+  guns: [
+    ["DesertEagle", "Desert Eagle", "$30", 1500, 2, 0.35, 7, 2], ["Colt1911", "Colt 1911", 4500, 1575, 2, 0.35, 10, 3], ["MP5", "MP5", 5000, 450, 1.8, 0.1, 30, 3],
+    ["ShotGun", "Shotgun", 10000, 2500, 1, 0.7, 7, 4], ["AUG", "AUG", 40000, 1350, 1.5, 0.1, 32, 4], ["G36C", "G36C", 40000, 1360, 1.8, 0.1, 30, 4], ["HK416C", "HK416C", 40000, 1360, 1.8, 0.1, 30, 3],
+    ["AK47", "AK47", 45000, 1360, 1.8, 0.1, 30, 2.15], ["M4A1", "M4A1", 45000, 1360, 1.8, 0.1, 30, 3], ["M16A1", "M16A1", 45000, 1360, 1.8, 0.1, 30, 4], ["AWP", "AWP", 45000, 20750, 1.8, 0.8775, 10, 2],
+    ["P90", "P90", 50000, 1360, 1.8, 0.1, 50, 2.15], ["Minigun", "Minigun", 150000, 500, 3, 0.01, 500, 10], ["Railgun", "Railgun", "Gamepass", 10000, 2, 0.45, 1, 5]
+  ].map(([icon, name, get, damage, head, rate, mag, reload]) => ({ icon, name, get, damage, head, rate, mag, reload })),
+  armors: [
+    ["Vest", "Vest", 0, 200], ["GoldVest", "Gold Vest", 50, 400], ["InvisibleVest", "Invisible Vest", 100, 800], ["DiamondVest", "Diamond Vest", 500, 900], ["PlatinumVest", "Platinum Vest", 1000, 1000],
+    ["WhiteAngelWings", "White Angel Wings", 2000, 1100], ["Chill_Vest", "Chill Vest", 20000, 3100], ["VoidVest", "Void Vest", 35000, 5000], ["GoldenAngelWings", "Golden Angel Wings", 40000, 5500],
+    ["VoidAngelWings", "Void Angel Wings", 75000, 7500], ["RubyVest", "Ruby Vest", "Gamepass", 950], ["GreenVest", "Green Vest", "Gamepass (VIP)", 1100]
+  ].map(([icon, name, get, health]) => ({ icon, name, get, health })),
+  gear: [
+    ["Beartrap", "Beartrap", "You start with it", "Deals 750, adds 2 stuns and holds the Rake for about 6 seconds"],
+    ["UvLamp", "UV Lamp", "You start with it", "Blinds the Rake when he is within 26 studs. It needs recharging and turns off during many hours"],
+    ["EERIE", "Eerie", "$10", "Throw it and run. The explosion takes half of the Rake's maximum health, but it kills you if you stand in it. Also sold in blue, red, void and burp versions that work the same"],
+    ["HallowenEERIE", "Hallowen Eerie", "$15", "An Eerie that deals 450,000"],
+    ["Secret_EERIE", "Secret Eerie", 140000, "An Eerie that deals 400,000"],
+    ["Light_Eerie", "Light Eerie", "$10", "A light source, not a weapon. Twice as bright as the Candle"],
+    ["Candle", "Candle", "$2", "Gives light. Made for Death Hour"],
+    ["GravityCoil", "Gravity Coil", "$10", "Jump much higher. Needed for the items in Heavenly Hour and Future Hour"],
+    ["DuckTrap", "Duck Trap", "$5", "Adds 5 stuns, more than anything else"],
+    ["ArmoredDecoy", "Armored Decoy", "$5", "A dummy with 500 health that distracts the Rake"],
+    ["GoldenBeartrap", "Golden Beartrap", 105000, "Deals 15,000, adds 2 stuns and holds the Rake for about 7 seconds"],
+    ["LegoBrick", "Lego Brick", 145000, "Place it like a trap. Deals 5,000, adds 2 stuns and holds the Rake for about 7 seconds"],
+    ["FlareGun", "Flare Gun", "Free on the map", "Deals 50,000 and adds 2 stuns"],
+    ["Bloxy_Cola", "Bloxy Cola", "$1", "Heals you. Sold by the vending machine"],
+    ["FirstAid", "First Aid", "Gamepass", "Heals you to full after 8.5 seconds. You cannot move while using it"],
+    ["CrAzY_HaMbUrGeR", "Crazy Hamburger", "Gamepass", "Heals 1,000"],
+    ["Gift_Bomb", "Gift Bomb", "Gamepass", "Deals 15,000"],
+    ["Spam_EERIE", "Spam Eerie", "Gamepass", "Takes 1/40 of the Rake's maximum health and adds 1 stun"],
+    ["SpamBeartrap", "Spam Beartrap", "Gamepass", "Holds the Rake for about 7 seconds, but adds no stuns"],
+    ["GamemodeRadar", "Gamemode Radar", "Gamepass", "Turns from white to red when an hour starts"],
+    ["Sign", "Customizable Sign", "Gamepass", "A sign with your own text"]
+  ].map(([icon, name, get, about]) => ({ icon, name, get, about }))
+};

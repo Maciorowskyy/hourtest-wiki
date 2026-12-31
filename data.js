@@ -92,7 +92,7 @@ const WIKI = {
     { name: "Toxic Monster", emoji: "☣️", img: "toxic", color: "#8df05a",
       about: "Dripping with glowing slime. His claws are poisonous.",
       facts: ["Immune to Acid", "30% chance to poison you on hit: 2 damage per second for 3 seconds"] },
-    { name: "Mini", emoji: "🤏", color: "#ffdc78",
+    { name: "Mini", emoji: "🤏", img: "mini", color: "#ffdc78",
       about: "A tiny Rake with a higher voice. Same health and damage as usual, just much harder to hit.",
       facts: ["40% smaller"] }
   ],
